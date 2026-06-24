@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-Audio Showroom MVP Proposal - Simon Landau</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f8f8;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            border-bottom: 3px solid #000;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #888;
+            margin-top: 20px;
+        }
+        
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            color: #000;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        ul {
+            margin: 15px 0 15px 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background: #f5f5f5;
+            border-left: 4px solid #000;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+        }
+        
+        .budget-table th {
+            background: #000;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .budget-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .budget-table tr:hover {
+            background: #fafafa;
+        }
+        
+        .budget-table .category {
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .budget-table .hours {
+            text-align: center;
+            color: #666;
+        }
+        
+        .budget-table .cost {
+            text-align: right;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .total-row {
+            background: #f5f5f5 !important;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .total-row td {
+            padding: 20px 15px;
+            border-top: 3px solid #000;
+            border-bottom: 3px solid #000;
+        }
+        
+        .tier-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .tier-card {
+            border: 2px solid #eee;
+            padding: 25px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .tier-card:hover {
+            border-color: #000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .tier-card.recommended {
+            border-color: #000;
+            background: #fafafa;
+        }
+        
+        .tier-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .tier-card .price {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .tier-card .timeline {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .tier-card ul {
+            font-size: 14px;
+            margin: 0 0 0 20px;
+        }
+        
+        .tier-card li {
+            margin-bottom: 8px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .included-excluded {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        
+        .included, .excluded {
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        .included h4 {
+            color: #2d6a2d;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .excluded h4 {
+            color: #8b4545;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .included ul li::marker {
+            content: "✓ ";
+            color: #2d6a2d;
+            font-weight: bold;
+        }
+        
+        .excluded ul li::marker {
+            content: "○ ";
+            color: #8b4545;
+        }
+        
+        .payment-terms {
+            background: #f5f5f5;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .payment-option {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-left: 3px solid #000;
+        }
+        
+        .timeline-section {
+            margin: 30px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-week {
+            min-width: 100px;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .timeline-tasks {
+            flex: 1;
+            color: #555;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 40px;
+            }
+            
+            .tier-card:hover {
+                border-color: #eee;
+                box-shadow: none;
+            }
+            
+            .cta-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Pro-Audio Showroom MVP</h1>
+            <p class="subtitle">Shopify Development Proposal</p>
+        </div>
+
+        <!-- PROJECT OVERVIEW -->
+        <h2>1. Project Overview</h2>
+        <div class="highlight-box">
+            <p><strong>Objective:</strong> Create a premium, minimalist Shopify pro-audio showroom that convinces major distributors and audio brands (Universal Audio, Moog, etc.)</p>
+        </div>
+        
+        <h3>Design Vision</h3>
+        <ul>
+            <li>Apple/Moog-inspired minimal aesthetic with white background</li>
+            <li>Clean, organized layout with aligned elements and premium typography</li>
+            <li>Curated "essentials only" homepage feel</li>
+            <li>Deep, well-organized catalog structure underneath</li>
+        </ul>
+
+        <h3>Product Focus</h3>
+        <ul>
+            <li>High-end microphones and studio monitors (primary focus)</li>
+            <li>Audio interfaces</li>
+            <li>Studio speakers</li>
+            <li>Accessories and studio desks (future expansion)</li>
+        </ul>
+
+        <!-- WHY DESIGN MATTERS -->
+        <h2>Why Design Mockups Are Critical</h2>
+        <div class="highlight-box">
+            <p><strong>Your website isn't just an online store—it's your business license application to distributors.</strong></p>
+            
+            <p style="margin-top: 10px;">Distributors like Universal Audio, Moog, and Neve make authorization decisions based on:</p>
+            <ul style="margin: 10px 0 10px 25px;">
+                <li><strong>First Visual Impression:</strong> Does this site match our premium brand standards?</li>
+                <li><strong>Professional Presentation:</strong> Will this retailer elevate or damage our brand image?</li>
+                <li><strong>Design Quality:</strong> Is this a serious business or amateur operation?</li>
+            </ul>
+            
+            <p style="margin-top: 10px;"><strong>My Approach:</strong></p>
+            <ul style="margin: 10px 0 10px 25px;">
+                <li>Create complete design mockups before writing any code</li>
+                <li>Get your approval on the visual direction first</li>
+                <li>Eliminate expensive rebuild cycles ($2,000-3,000 risk)</li>
+                <li>Ensure we meet distributor expectations from day one</li>
+            </ul>
+            
+            <p style="margin-top: 15px; padding: 15px; background: #f0f0f0; border-left: 4px solid #000;">
+                <strong>Design Investment:</strong> 25 hours dedicated to mockups (homepage, collections, product pages) with 2 revision rounds and refinement buffer. This ensures we build exactly what you envision and what distributors expect.
+            </p>
+        </div>
+
+        <!-- SCOPE OF WORK -->
+        <h2>2. Scope of Work - MVP Deliverables</h2>
+        
+        <div class="highlight-box">
+            <p><strong>Design Deliverables (Week 1):</strong></p>
+            <ul style="margin: 10px 0 0 25px;">
+                <li>Style direction presentation (typography, colors, spacing, reference examples)</li>
+                <li>Homepage design mockup (desktop and mobile views)</li>
+                <li>Collection page design mockup</li>
+                <li>Product page design mockup</li>
+                <li>2 rounds of design revisions based on your feedback</li>
+            </ul>
+            <p style="margin-top: 10px;"><em>Development begins only after you approve the design mockups.</em></p>
+        </div>
+
+        <table class="budget-table">
+            <thead>
+                <tr>
+                    <th>Task Category</th>
+                    <th>Description</th>
+                    <th class="hours">Hours</th>
+                    <th class="cost">Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="category">Design & Mockups</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Style exploration and mood boards</li>
+                            <li>Homepage design mockup (desktop + mobile)</li>
+                            <li>Collection page design</li>
+                            <li>Product page design</li>
+                            <li>Design review and revisions (2 rounds)</li>
+                            <li>Buffer for design refinement</li>
+                        </ul>
+                    </td>
+                    <td class="hours">25</td>
+                    <td class="cost">$1,375</td>
+                </tr>
+                <tr>
+                    <td class="category">Discovery & Planning</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Brand asset collection (logo, colors, fonts)</li>
+                            <li>Theme selection and setup</li>
+                            <li>Site architecture planning</li>
+                        </ul>
+                    </td>
+                    <td class="hours">7</td>
+                    <td class="cost">$385</td>
+                </tr>
+                <tr>
+                    <td class="category">Homepage Development</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Hero section with featured products</li>
+                            <li>Curated product showcase (5-10 items)</li>
+                            <li>Custom sections for editorial feel</li>
+                            <li>Mobile responsive optimization</li>
+                        </ul>
+                    </td>
+                    <td class="hours">16</td>
+                    <td class="cost">$880</td>
+                </tr>
+                <tr>
+                    <td class="category">Collection Pages</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>4 main collections (Microphones, Monitors, Interfaces, Speakers)</li>
+                            <li>Grid layout and product card styling</li>
+                            <li>Mobile optimization</li>
+                        </ul>
+                    </td>
+                    <td class="hours">12</td>
+                    <td class="cost">$660</td>
+                </tr>
+                <tr>
+                    <td class="category">Product Page Templates</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Product detail page layout</li>
+                            <li>Specifications display</li>
+                            <li>Image gallery optimization</li>
+                            <li>Mobile responsive design</li>
+                        </ul>
+                    </td>
+                    <td class="hours">10</td>
+                    <td class="cost">$550</td>
+                </tr>
+                <tr>
+                    <td class="category">Filtering & Search</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Filtering system (brand, price range, category, product type)</li>
+                            <li>Search functionality optimization</li>
+                        </ul>
+                        <p style="margin: 10px 0 0 15px; font-size: 13px; font-style: italic; color: #666;">
+                            <strong>Scope:</strong> Standard Shopify filtering with custom styling. Enterprise-level faceted search requires additional budget.
+                        </p>
+                    </td>
+                    <td class="hours">11</td>
+                    <td class="cost">$605</td>
+                </tr>
+                <tr>
+                    <td class="category">Navigation & Structure</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Main navigation menu</li>
+                            <li>Footer design and links</li>
+                            <li>Category organization</li>
+                            <li>About Us, Contact, Shipping/Returns policy pages</li>
+                            <li>Page content refinement and polish</li>
+                        </ul>
+                    </td>
+                    <td class="hours">12</td>
+                    <td class="cost">$660</td>
+                </tr>
+                <tr>
+                    <td class="category">Product Catalog Setup</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Initial product import (20-50 products)</li>
+                            <li>Product descriptions and specifications</li>
+                            <li>Image sourcing and optimization</li>
+                        </ul>
+                        <p style="margin: 10px 0 0 15px; font-size: 13px; font-style: italic; color: #666;">
+                            <strong>Note:</strong> Client must provide manufacturer-authorized product images or stock photography licenses. Using competitor photos is not permitted.
+                        </p>
+                    </td>
+                    <td class="hours">16</td>
+                    <td class="cost">$880</td>
+                </tr>
+                <tr>
+                    <td class="category">Checkout & Payments</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Shopify Payments setup</li>
+                            <li>Cart page customization</li>
+                            <li>Checkout flow testing</li>
+                        </ul>
+                    </td>
+                    <td class="hours">5</td>
+                    <td class="cost">$275</td>
+                </tr>
+                <tr>
+                    <td class="category">Testing & Refinement</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>Cross-browser testing</li>
+                            <li>Mobile device testing</li>
+                            <li>Performance optimization</li>
+                            <li>Bug fixes</li>
+                            <li>Quality assurance and final polish</li>
+                        </ul>
+                    </td>
+                    <td class="hours">14</td>
+                    <td class="cost">$770</td>
+                </tr>
+                <tr>
+                    <td class="category">Client Review & Revisions</td>
+                    <td>
+                        <ul style="margin: 5px 0 5px 15px;">
+                            <li>First revision round</li>
+                            <li>Final adjustments</li>
+                        </ul>
+                    </td>
+                    <td class="hours">7</td>
+                    <td class="cost">$385</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="2"><strong>TOTAL MVP BUDGET</strong></td>
+                    <td class="hours"><strong>135 hrs</strong></td>
+                    <td class="cost"><strong>$7,425</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- WHAT'S INCLUDED / NOT INCLUDED -->
+        <h2>3. What's Included & What's Not</h2>
+        
+        <h3>Important Assumptions</h3>
+        <div style="padding: 15px; background: #fffbf0; border-left: 4px solid #f39c12; margin-bottom: 25px;">
+            <p><strong>This budget assumes:</strong></p>
+            <ul style="margin: 10px 0 0 25px;">
+                <li>Product descriptions are provided or approved by client</li>
+                <li>Shopify store is already created (or client creates it before Week 1)</li>
+                <li>Timely feedback and approvals (delays may extend timeline)</li>
+                <li>No custom app development beyond standard Shopify features</li>
+            </ul>
+        </div>
+        
+        <div class="included-excluded">
+            <div class="included">
+                <h4>✓ INCLUDED IN MVP</h4>
+                <ul>
+                    <li>Complete design mockups (homepage, collections, product pages)</li>
+                    <li>Design approval process with 2 revision rounds</li>
+                    <li>Custom Shopify theme setup</li>
+                    <li>Premium minimal design (Apple/Moog aesthetic)</li>
+                    <li>Homepage + 4 collection pages + essential pages (About, Contact, Policies)</li>
+                    <li>Product page templates</li>
+                    <li>Product filtering system (brand, price, category)</li>
+                    <li>20-50 initial products (requires client to provide product data & legal images)</li>
+                    <li>Shopify Payments integration</li>
+                    <li>Full mobile optimization</li>
+                    <li>Cross-browser testing</li>
+                    <li>Development revisions</li>
+                </ul>
+            </div>
+            
+            <div class="excluded">
+                <h4>○ NOT INCLUDED (Future Phase)</h4>
+                <ul>
+                    <li>Distributor API integration</li>
+                    <li>Deep catalog expansion (50+ products)</li>
+                    <li>Custom product photography</li>
+                    <li>Branch/channel showcase pages</li>
+                    <li>Ongoing maintenance</li>
+                    <li>Content writing beyond product specs</li>
+                    <li>Email marketing setup</li>
+                    <li>SEO optimization</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <h2>4. Project Timeline</h2>
+        <p><strong>Total Timeline: 5 weeks from contract signing</strong></p>
+
+        <div class="timeline-section">
+            <div class="timeline-item">
+                <div class="timeline-week">Week 1</div>
+                <div class="timeline-tasks">
+                    <strong>Design Phase</strong><br>
+                    Discovery, brand direction, style exploration, homepage mockup, collection/product page designs
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-week">Week 2</div>
+                <div class="timeline-tasks">
+                    <strong>Design Approval & Development Start</strong><br>
+                    Design revisions, final approval, theme setup, homepage and collection pages development
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-week">Week 3</div>
+                <div class="timeline-tasks">
+                    <strong>Core Development</strong><br>
+                    Product page templates, navigation, filtering system, homepage and collection pages refinement
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-week">Week 4</div>
+                <div class="timeline-tasks">
+                    <strong>Catalog Setup & Integration</strong><br>
+                    Product catalog import (20-50 products), checkout setup, cart customization, payment integration
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-week">Week 5</div>
+                <div class="timeline-tasks">
+                    <strong>Testing, Refinement & Launch</strong><br>
+                    Mobile optimization, cross-browser testing, performance optimization, final review, revisions, launch
+                </div>
+            </div>
+        </div>
+
+        <!-- NEXT STEPS -->
+        <h2>5. Next Steps</h2>
+        <div class="highlight-box">
+            <p style="margin-bottom: 20px;"><strong>Ready to start? Here's what happens next:</strong></p>
+            
+            <div style="background: #f9f9f9; padding: 20px; margin-bottom: 20px; border-left: 3px solid #000;">
+                <p style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">Your Action Items:</p>
+                <ol style="margin-left: 25px;">
+                    <li style="margin-bottom: 12px;"><strong>Approve this proposal</strong> via Upwork (135 hrs @ $55/hr = $7,425)</li>
+                    <li style="margin-bottom: 12px;"><strong>Create Shopify store</strong> at <a href="https://www.shopify.com" style="color: #000; text-decoration: underline;">shopify.com</a> (Basic plan: $39/month)</li>
+                    <li style="margin-bottom: 12px;"><strong>Add me as staff</strong> with full permissions: Settings → Users → Add Staff</li>
+                    <li style="margin-bottom: 12px;"><strong>Send brand assets:</strong> Logo, colors/fonts (if you have them), reference sites</li>
+                </ol>
+            </div>
+            
+            <div style="background: #f0f0f0; padding: 20px; border-left: 3px solid #000;">
+                <p style="font-size: 16px; font-weight: 600; margin-bottom: 15px;">What I'll Do:</p>
+                <ol style="margin-left: 25px;">
+                    <li style="margin-bottom: 12px;"><strong>Week 1:</strong> Design mockups (homepage, collections, product pages)</li>
+                    <li style="margin-bottom: 12px;"><strong>Week 2:</strong> Design revisions → approval → start development</li>
+                    <li style="margin-bottom: 12px;"><strong>Weeks 3-5:</strong> Build, test, and launch your store</li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
